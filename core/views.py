@@ -8,7 +8,12 @@ from django.utils.safestring import mark_safe
 
 
 def landing(request):
-    return render(request, "core/landing.html")
+    # Make "/" behave like the final flow:
+    # - logged in -> dashboard (2nd screenshot)
+    # - logged out -> login (or user can go to signup)
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+    return redirect("login")
 
 
 @login_required
