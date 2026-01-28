@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InventoryMS MVP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@webpixels/css@1.1.5/dist/index.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" type="text/css">
+    <link rel="icon" href="{% static 'images/logo/favicon.png' %}" type="image/png">
+    <style>
+      /* Keep landing independent of sidebar wrapper styles in the main app */
+      body { background: #f8fafc; }
+      .hero {
+        background: linear-gradient(90deg, rgba(141,194,111,1) 0%, rgba(118,184,82,1) 50%);
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'landing' %}">
+          Inventory<span class="text-warning">ms</span>
+        </a>
+        <div class="ms-auto">
+          {% if user.is_authenticated %}
+            <span class="text-white me-3">Hi, {{ user.username }}</span>
+            <a class="btn btn-outline-light btn-sm" href="{% url 'logout' %}">Logout</a>
+          {% else %}
+            <a class="btn btn-light btn-sm" href="{% url 'login' %}">Login</a>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero py-5">
+      <div class="container py-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h1 class="display-6 fw-bold mb-3">Sales & Inventory Management (MVP)</h1>
+            <p class="lead mb-4">
+              This is the Evaluation-1 scope: a clean landing page + secure login using Django authentication.
+            </p>
+            <a class="btn btn-warning fw-semibold" href="{% url 'login' %}">Go to Login</a>
+          </div>
+          <div class="col-lg-5">
+            <div class="card shadow border-0">
+              <div class="card-body">
+                <h5 class="card-title fw-semibold">What’s included in Eval 1</h5>
+                <ul class="mb-0">
+                  <li>Project setup + structure</li>
+                  <li>Landing page</li>
+                  <li>User login (Django auth)</li>
+                  <li>Static styling and assets</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-body">
+                <h6 class="fw-semibold">Next (Evaluation 2)</h6>
+                <p class="mb-0 text-muted">Inventory CRUD, vendors/customers, transactions.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-body">
+                <h6 class="fw-semibold">Next (Evaluation 3)</h6>
+                <p class="mb-0 text-muted">Invoicing/billing workflows + reports.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-body">
+                <h6 class="fw-semibold">Final</h6>
+                <p class="mb-0 text-muted">Polish, deployment, documentation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
+
+
